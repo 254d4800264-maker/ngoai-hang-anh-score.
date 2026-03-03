@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tỉ Số Ngoại Hạng Anh</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        .match {
+            background: #1e1e1e;
+            margin: 15px auto;
+            padding: 15px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #000;
+        }
+
+        .teams {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .score {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00ffcc;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Tỉ Số Ngoại Hạng Anh</h1>
+
+    <div id="matches"></div>
+
+    <script>
+        // Dữ liệu mẫu
+        const matches = [
+            { home: "Manchester United", away: "Chelsea", score: "2 - 1" },
+            { home: "Arsenal", away: "Liverpool", score: "1 - 1" },
+            { home: "Manchester City", away: "Tottenham", score: "3 - 0" },
+            { home: "Newcastle", away: "Aston Villa", score: "0 - 2" }
+        ];
+
+        const container = document.getElementById("matches");
+
+        matches.forEach(match => {
+            const div = document.createElement("div");
+            div.className = "match";
+
+            div.innerHTML = `
+                <div class="teams">${match.home} vs ${match.away}</div>
+                <div class="score">${match.score}</div>
+            `;
+
+            container.appendChild(div);
+        });
+    </script>
+
+</body>
+</html>
